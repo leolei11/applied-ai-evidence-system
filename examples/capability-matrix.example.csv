@@ -1,0 +1,8 @@
+capability_domain,target_requirement,current_claim,evidence_strength,representative_evidence,primary_gap,next_proof_action
+Problem framing and product judgment,Translate a real problem into an AI use case and measurable success criteria,Defined routing taxonomy and non-automation boundary,verified,Synthetic ticket triage example,No real stakeholder validation,Conduct structured reviewer interviews
+Data sourcing and engineering,Collect clean version and document representative data,Created a labeled and de-identified evaluation set,verified,Synthetic 100-ticket dataset,No dataset shift evidence,Add versioned production-like sample
+AI ML or LLM system building,Select and integrate an appropriate model or method,Integrated structured LLM routing with a rules baseline,verified,Synthetic routing workflow,No model or prompt comparison,Compare at least two configurations
+Evaluation and reliability,Define baseline metrics slices errors and regression checks,Built macro-F1 and error-analysis harness,verified,Synthetic evaluation report,No live monitoring,Run monitored pilot
+Software engineering and MLOps,Deploy version monitor recover and maintain an AI system,Local reproducible harness only,showable,Synthetic evaluation script,No CI deployment monitoring or rollback,Add CI and staged deployment
+Responsible AI,Address privacy security bias limitations and human review,Added de-identification and escalation,showable,Synthetic model card,No subgroup or adversarial testing,Design risk-based slices and red-team cases
+Communication and business impact,Explain contribution results limitations and user value,Produced evidence entry and application material,showable,Synthetic case narrative,No external review,Obtain domain-reviewer feedback
