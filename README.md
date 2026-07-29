@@ -88,6 +88,8 @@ The example Codex rule treats `结束`, `归档`, `收口`, `end`, `archive`, an
 ├── automations/
 │   ├── daily-prompt.md
 │   └── weekly-prompt.md
+├── ci/
+│   └── github-actions-validate.yml
 ├── docs/
 │   ├── design.md
 │   └── sources.md
@@ -115,6 +117,14 @@ Validate the repository:
 ```bash
 python3 scripts/validate.py
 python3 -m unittest discover -s tests -v
+```
+
+Enable the included GitHub Actions template with credentials that can modify
+workflows:
+
+```bash
+mkdir -p .github/workflows
+cp ci/github-actions-validate.yml .github/workflows/validate.yml
 ```
 
 Install the evidence workspace without overwriting an existing `AGENTS.md`:
