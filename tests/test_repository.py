@@ -56,6 +56,18 @@ class RepositoryTests(unittest.TestCase):
             self.assertTrue(
                 (workspace / ".applied-ai-evidence/capability-matrix.csv").is_file()
             )
+            self.assertTrue(
+                (workspace / ".applied-ai-evidence/closeout-ledger.csv").is_file()
+            )
+
+    def test_daily_automation_runs_closeout_before_digest(self) -> None:
+        prompt = (ROOT / "automations/daily-prompt.md").read_text(encoding="utf-8")
+        rules = (ROOT / "AGENTS.example.md").read_text(encoding="utf-8")
+
+        self.assertIn("Stage 1: scheduled closeout", prompt)
+        self.assertIn("Stage 2: evidence daily", prompt)
+        self.assertIn("Scheduled daily closeout", rules)
+        self.assertNotIn("do not archive tasks", prompt.lower())
 
 
 if __name__ == "__main__":

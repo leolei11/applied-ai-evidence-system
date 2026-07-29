@@ -29,7 +29,7 @@ Keeping the labels separate prevents two common errors:
 - treating any software project as AI evidence;
 - treating an AI-themed prototype as verified capability.
 
-## Why explicit closeout
+## Why dual closeout triggers
 
 Task status is ambiguous:
 
@@ -37,7 +37,15 @@ Task status is ambiguous:
 - a final response may be followed by revisions;
 - files may exist before quality checks finish.
 
-An explicit closeout command makes the user the authority on when evidence capture should begin.
+An explicit closeout command remains the fastest way to capture evidence
+immediately. The scheduled daily trigger removes the dependence on remembering
+that command.
+
+The scheduled trigger does not equate `idle` with complete. It requires a
+deliverable, proportionate validation, and no unresolved blocker, approval, or
+revision. Every decision is written to an idempotent ledger. This combination
+provides automatic accumulation without silently turning unfinished work into
+portfolio evidence.
 
 ## Why the capability matrix matters
 

@@ -65,7 +65,7 @@ Using an AI tool does not automatically create Applied AI evidence.
 ```text
 Complete the work
       ↓
-Explicit closeout command
+Explicit closeout or scheduled daily closeout
       ↓
 Archive and verify artifacts
       ↓
@@ -78,7 +78,11 @@ Generate evidence-only daily and weekly digests
 Promote verified facts into applications and GitHub
 ```
 
-The example Codex rule treats `结束`, `归档`, `收口`, `end`, `archive`, and `close out` as explicit closeout commands. Idle status or an assistant's final answer never triggers archival by itself.
+The example Codex rule supports two triggers: an immediate command such as
+`结束`, `归档`, or `收口`, and an automatic closeout immediately before the
+daily report. Scheduled closeout requires a completed deliverable, proportionate
+validation, and no unresolved blocker; idle status or a final answer is never
+sufficient by itself.
 
 ## Repository structure
 
@@ -104,6 +108,7 @@ The example Codex rule treats `结束`, `归档`, `收口`, `end`, `archive`, an
 │   └── portfolio-manager/
 ├── templates/
 │   ├── capability-matrix.csv
+│   ├── closeout-ledger.csv
 │   ├── daily-evidence-log.md
 │   └── project-evidence-entry.md
 └── tests/
@@ -147,6 +152,7 @@ The installer creates:
 <workspace>/.applied-ai-evidence/
 ├── entries/
 ├── templates/
+├── closeout-ledger.csv
 └── capability-matrix.csv
 ```
 
@@ -161,7 +167,9 @@ The daily digest has exactly four sections:
 3. Application-ready material
 4. Evidence gap and next proof action
 
-If no closeout produced new evidence, the correct report is:
+Before writing the digest, the daily automation closes high-confidence
+completed tasks and records every route decision in the closeout ledger. If no
+closeout produced new evidence, the correct report is:
 
 > No new application-ready capability evidence today.
 

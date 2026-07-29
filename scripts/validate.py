@@ -20,6 +20,7 @@ REQUIRED_FILES = (
     "docs/design.md",
     "docs/sources.md",
     "templates/capability-matrix.csv",
+    "templates/closeout-ledger.csv",
     "templates/daily-evidence-log.md",
     "templates/project-evidence-entry.md",
     "examples/capability-matrix.example.csv",
@@ -55,6 +56,18 @@ CAPABILITY_FIELDS = (
     "representative_evidence",
     "primary_gap",
     "next_proof_action",
+)
+
+CLOSEOUT_FIELDS = (
+    "task_key",
+    "last_activity_at",
+    "closed_at",
+    "route",
+    "canonical_project",
+    "evidence_entry",
+    "artifact_fingerprint",
+    "status",
+    "note",
 )
 
 PRIVATE_PATTERNS = (
@@ -112,6 +125,13 @@ def validate_csv(errors: list[str]) -> None:
         domains = [row.get("capability_domain", "") for row in rows]
         if len(set(domains)) != len(domains):
             errors.append(f"duplicate capability domain: {relative}")
+
+    with (ROOT / "templates/closeout-ledger.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as handle:
+        reader = csv.DictReader(handle)
+        if tuple(reader.fieldnames or ()) != CLOSEOUT_FIELDS:
+            errors.append("unexpected CSV fields: templates/closeout-ledger.csv")
 
 
 def validate_privacy(errors: list[str]) -> None:

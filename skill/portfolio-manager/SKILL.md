@@ -1,6 +1,6 @@
 ---
 name: portfolio-manager
-description: Convert explicitly closed projects into archived artifacts, reusable methods, auditable Applied AI capability evidence, and application-ready material without overstating the user's contribution or results.
+description: Convert completed projects into archived artifacts, reusable methods, auditable Applied AI capability evidence, and application-ready material during explicit or scheduled daily closeout without overstating the user's contribution or results.
 ---
 
 # Portfolio Manager
@@ -21,7 +21,18 @@ This is not an activity tracker.
 
 Read the nearest `AGENTS.md`.
 
-Only run closeout when the user gives an unambiguous closeout command. Do not infer closeout from idle status, a final answer, completed tools, or files in an output directory.
+Run closeout either when the user gives an unambiguous closeout command or when
+the daily automation explicitly starts scheduled closeout.
+
+During scheduled closeout, require all three conditions:
+
+1. the requested deliverable exists;
+2. proportionate validation is complete;
+3. no unresolved blocker, approval, or revision remains.
+
+Idle status, a final answer, completed tools, or files in an output directory
+may support the decision but cannot establish completion alone. Route incomplete
+or currently running work to `active`.
 
 ## Deliver first
 
@@ -41,6 +52,10 @@ Choose exactly one:
 - `pending-classification`: completion state or project destination cannot be determined reliably.
 
 Only `archive` creates or updates a canonical project.
+
+For scheduled runs, record the stable task key, artifact fingerprint, route, and
+result in the closeout ledger. Skip a previously successful task when its
+fingerprint is unchanged.
 
 ## Archive
 

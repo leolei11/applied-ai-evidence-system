@@ -63,6 +63,11 @@ if [[ ! -e "$evidence_root/capability-matrix.csv" ]]; then
     "$evidence_root/capability-matrix.csv"
 fi
 
+if [[ ! -e "$evidence_root/closeout-ledger.csv" ]]; then
+  cp "$repo_root/templates/closeout-ledger.csv" \
+    "$evidence_root/closeout-ledger.csv"
+fi
+
 agents_example="$workspace/AGENTS.applied-ai-evidence.example.md"
 cp "$repo_root/AGENTS.example.md" "$agents_example"
 
